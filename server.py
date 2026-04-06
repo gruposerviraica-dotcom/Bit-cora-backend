@@ -84,4 +84,5 @@ async def get_monthly_report(month: int, year: int):
     by_category = {cat: sum(1 for a in activities_list if a.category == cat) for cat in CATEGORIES}
     return {"month": month, "year": year, "total_activities": len(activities_list), "by_category": by_category, "activities": activities_list}
 
+app.include_router(api_router)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
